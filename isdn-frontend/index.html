@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>ISDN | Login</title>
+    <link rel="stylesheet" href="./shared/styles.css" />
+    <link rel="stylesheet" href="./login.css" />
+</head>
+
+<body class="login-body">
+    <div class="login-shell">
+        <div class="login-card">
+            <section class="login-hero">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <h1>Welcome to ISDN</h1>
+                    <p>
+                        Centralised island-wide distribution portal for ordering,
+                        delivery tracking, and notifications.
+                    </p>
+                </div>
+            </section>
+
+            <section class="login-form">
+                <div class="form-wrap">
+                    <div class="form-title">
+                        <h2>USER LOGIN</h2>
+                        <p class="muted">Sign in to continue</p>
+                    </div>
+
+                    <form id="loginForm" class="form">
+                        <label class="field">
+                            <span class="icon">👤</span>
+                            <input id="email" type="email" placeholder="Email" required />
+                        </label>
+
+                        <label class="field">
+                            <span class="icon">🔒</span>
+                            <input id="password" type="password" placeholder="Password" required />
+                        </label>
+
+                        <div class="form-row">
+                            <label class="check">
+                                <input type="checkbox" id="rememberMe" />
+                                <span>Remember me</span>
+                            </label>
+                            <a class="link" href="#" onclick="return false;">Forgot password?</a>
+                        </div>
+
+                        <button class="btn w-full" id="btnLogin" type="submit">LOGIN</button>
+                        <p class="msg" id="loginMsg"></p>
+                    </form>
+
+                    <div class="form-foot muted">
+                        ISDN • IslandLink Sales Distribution Network
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="./shared/auth.js"></script>
+    <script src="./shared/api.js"></script>
+    <script src="./shared/routing.js"></script>
+    <script>
+        // A) Auto-route if token already exists
+        autoRouteIfLoggedIn();
+
+        const loginForm = document.getElementById("loginForm");
+        const loginMsg = document.getElementById("loginMsg");
+        const btnLogin = document.getElementById("btnLogin");
+
+        // B) On login success → store token → route based on /me
+        loginForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            loginMsg.textContent = "";
+            btnLogin.disabled = true;
+
+            try {
+                const email = document.getElementById("email").value.trim();
+                const password = document.getElementById("password").value;
+
+                const res = await apiFetch("/auth/login", {
+                    method: "POST",
+                    body: { email, password }
+                });
+
+                console.log("LOGIN RES:", res);
+                setToken(res.data.token);
+                console.log("TOKEN AFTER SET:", localStorage.getItem("token")?.slice(0, 25));
+
+                const me = await apiFetch("/me");
+                console.log("ME RES:", me);
+
+                const role = extractRole(me.data);
+                const portal = portalForRole(role);
+
+                if (!portal) {
+                    clearToken();
+                    loginMsg.textContent = "Unknown role.";
+                    return;
+                }
+
+                gotoPortal(portal);
+
+            } catch (err) {
+                // console.error("Login: Failed", err);
+                loginMsg.textContent = err.message || "Login failed";
+            } finally {
+                btnLogin.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>

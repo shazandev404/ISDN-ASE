@@ -1,0 +1,8 @@
+{
+  "name": "isbn-workspace",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev --prefix isdn-backend",
+    "start": "npm run start --prefix isdn-backend"
+  }
+}

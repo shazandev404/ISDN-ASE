@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>ISDN | RDC Staff Portal</title>
+    <link rel="stylesheet" href="../shared/styles.css" />
+    <link rel="stylesheet" href="./staff.css" />
+</head>
+
+<body>
+    <div class="app staff-app">
+        <!-- Sidebar -->
+        <aside class="sidebar staff-sidebar">
+            <div class="brand">
+                <div class="brand-mark">ISDN</div>
+                <div>
+                    <div class="brand-title">RDC Staff</div>
+                    <div class="brand-sub">Operations Console</div>
+                </div>
+            </div>
+
+            <nav class="nav">
+                <button class="nav-item active" data-view="overview">Overview</button>
+                <button class="nav-item" data-view="orders">Order Processing</button>
+                <button class="nav-item" data-view="deliveries">Delivery Ops</button>
+                <button class="nav-item" data-view="inventory">Inventory</button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="whoami">
+                    <div class="whoami-name" id="whoName">—</div>
+                    <div class="whoami-meta" id="whoRole">—</div>
+                </div>
+                <button class="btn btn-secondary w-full" id="btnLogout">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main staff-main">
+            <header class="topbar staff-topbar">
+                <div>
+                    <h1 id="pageTitle">Overview</h1>
+                    <p class="muted" id="pageSubtitle">Today’s operational snapshot for your RDC.</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <div class="pill">
+                        <span>Pending Orders</span>
+                        <b id="badgePending">0</b>
+                    </div>
+                    <div class="pill">
+                        <span>Low Stock</span>
+                        <b id="badgeLowStock">0</b>
+                    </div>
+                </div>
+            </header>
+
+            <section class="content">
+                <!-- Overview -->
+                <div class="view" id="view-overview">
+                    <div class="grid-3">
+                        <div class="card kpi">
+                            <div class="kpi-title">Orders Awaiting Action</div>
+                            <div class="kpi-value" id="kpiPending">—</div>
+                            <div class="kpi-foot muted">SUBMITTED</div>
+                        </div>
+
+                        <div class="card kpi">
+                            <div class="kpi-title">Accepted Today</div>
+                            <div class="kpi-value" id="kpiAcceptedToday">—</div>
+                            <div class="kpi-foot muted">Order decisions</div>
+                        </div>
+
+                        <div class="card kpi">
+                            <div class="kpi-title">Deliveries Out</div>
+                            <div class="kpi-value" id="kpiOutForDelivery">—</div>
+                            <div class="kpi-foot muted">OUT_FOR_DELIVERY</div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card-head">
+                                <h3>Latest Submitted Orders</h3>
+                                <button class="btn btn-secondary" id="btnOvReloadOrders">Reload</button>
+                            </div>
+                            <div class="list" id="ovOrders"></div>
+                            <p class="muted" id="ovOrdersEmpty"></p>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-head">
+                                <h3>Low Stock Alerts</h3>
+                                <button class="btn btn-secondary" id="btnOvReloadStock">Reload</button>
+                            </div>
+                            <div class="list" id="ovLowStock"></div>
+                            <p class="muted" id="ovLowStockEmpty"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Processing -->
+                <div class="view hidden" id="view-orders">
+                    <div class="card">
+                        <div class="card-head">
+                            <h3>Order Queue</h3>
+                            <div class="row">
+                                <select id="orderFilter">
+                                    <option value="SUBMITTED">SUBMITTED</option>
+                                    <option value="ACCEPTED">ACCEPTED</option>
+                                    <option value="REJECTED">REJECTED</option>
+                                </select>
+                                <button class="btn btn-secondary" id="btnReloadQueue">Reload</button>
+                            </div>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table class="table" id="ordersTable">
+                                <thead>
+                                    <tr>
+                                        <th>Order</th>
+                                        <th>Created</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Invoice</th>
+                                        <th style="width:240px;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+
+                        <p class="muted" id="queueEmpty"></p>
+                        <p class="msg" id="queueMsg"></p>
+                    </div>
+                </div>
+
+                <!-- Delivery Ops -->
+                <div class="view hidden" id="view-deliveries">
+                    <div class="card">
+                        <div class="card-head">
+                            <h3>Delivery Operations</h3>
+                            <button class="btn btn-secondary" id="btnReloadDeliveries">Reload</button>
+                        </div>
+
+                        <div class="list" id="deliveriesList"></div>
+                        <p class="muted" id="deliveriesEmpty"></p>
+                        <p class="msg" id="deliveriesMsg"></p>
+                    </div>
+                </div>
+
+                <!-- Inventory -->
+                <div class="view hidden" id="view-inventory">
+                    <div class="card">
+                        <div class="card-head">
+                            <h3>Inventory</h3>
+                            <div class="row">
+                                <input id="invSearch" placeholder="Search product name..." />
+                                <button class="btn btn-secondary" id="btnReloadInventory">Reload</button>
+                            </div>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table class="table" id="invTable">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>RDC</th>
+                                        <th>Qty</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+
+                        <p class="muted" id="invEmpty"></p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../shared/api.js"></script>
+    <script src="../shared/auth.js"></script>
+    <script src="../shared/routing.js"></script>
+    <script src="./staff.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>ISDN | Customer Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../shared/styles.css" />
+    <link rel="stylesheet" href="./customer.css" />
+</head>
+
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">ISDN</div>
+                <div>
+                    <div class="brand-title">Customer Portal</div>
+                    <div class="brand-sub">IslandLink Distribution</div>
+                </div>
+            </div>
+
+            <nav class="nav">
+                <button class="nav-item active" data-view="dashboard">Dashboard</button>
+                <button class="nav-item" data-view="products">Products</button>
+                <button class="nav-item" data-view="orders">My Orders</button>
+                <button class="nav-item" data-view="tracking">Tracking</button>
+                <button class="nav-item" data-view="notifications">Notifications</button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="whoami">
+                    <div class="whoami-name" id="whoName">—</div>
+                    <div class="whoami-meta" id="whoEmail">—</div>
+                </div>
+                <button class="btn btn-secondary w-full" id="btnLogout">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div>
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p class="muted" id="pageSubtitle">Your activity at a glance.</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <div class="pill">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        <span>Unread</span>
+                        <b id="badgeUnread" class="badge-number">0</b>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Views -->
+            <section class="content">
+                <!-- Dashboard -->
+                <div class="view" id="view-dashboard">
+                    <div class="grid-3">
+                        <div class="card kpi kpi-blue">
+                            <div class="kpi-bg-icon">🛒</div>
+                            <div class="kpi-content">
+                                <div class="kpi-title">Active Orders</div>
+                                <div class="kpi-value" id="kpiActiveOrders">—</div>
+                                <div class="kpi-foot">
+                                    <span class="icon-check">✔</span> Submitted / Accepted
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card kpi kpi-purple">
+                            <div class="kpi-bg-icon">🚚</div>
+                            <div class="kpi-content">
+                                <div class="kpi-title">Deliveries In Progress</div>
+                                <div class="kpi-value" id="kpiInTransit">—</div>
+                                <div class="kpi-foot">
+                                    <span class="icon-check">📍</span> Out for delivery
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card kpi kpi-green">
+                            <div class="kpi-bg-icon">💸</div>
+                            <div class="kpi-content">
+                                <div class="kpi-title">Paid Invoices</div>
+                                <div class="kpi-value" id="kpiPaidInvoices">—</div>
+                                <div class="kpi-foot">
+                                    <span class="icon-check">✔</span> Completed payments
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card-head">
+                                <h3>Recent Orders</h3>
+                                <button class="btn btn-secondary" id="btnDashReloadOrders">Reload</button>
+                            </div>
+                            <div class="list" id="dashOrders"></div>
+                            <p class="muted" id="dashOrdersEmpty"></p>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-head">
+                                <h3>Latest Notifications</h3>
+                                <button class="btn btn-secondary" id="btnDashReloadNotifs">Reload</button>
+                            </div>
+                            <div class="list" id="dashNotifs"></div>
+                            <p class="muted" id="dashNotifsEmpty"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products -->
+                <div class="view hidden" id="view-products">
+                    <div class="card">
+                        <div class="card-head">
+                            <h3>Browse Products</h3>
+                            <div class="row">
+                                <select id="categorySelect"></select>
+                                <input id="searchBox" placeholder="Search product name or SKU..." />
+                                <button class="btn btn-secondary" id="btnReloadProducts">Reload</button>
+                            </div>
+                        </div>
+
+                        <div class="grid-products" id="productsList"></div>
+
+                        <div class="cart">
+                            <div class="cart-head">
+                                <h3>Cart</h3>
+                                <div class="row">
+                                    <select id="rdcSelect"></select>
+                                    <button class="btn" id="btnPlaceOrder">Place Order</button>
+                                </div>
+                            </div>
+
+                            <div class="list" id="cartList"></div>
+                            <p class="msg" id="orderMsg"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orders -->
+                <div class="view hidden" id="view-orders">
+                    <div class="card">
+                        <div class="card-head">
+                            <h3>My Orders</h3>
+                            <button class="btn btn-secondary" id="btnReloadOrders">Reload</button>
+                        </div>
+                        <div class="list" id="ordersList"></div>
+                        <p class="muted" id="ordersEmpty"></p>
+                    </div>
+                </div>
+
+                <!-- Tracking -->
+                <div class="view hidden" id="view-tracking">
+                    <div class="card">
+                        <div class="card-head">
+                            <h3>Track Delivery</h3>
+                            <div class="row">
+                                <input id="trackOrderId" placeholder="Order ID" />
+                                <button class="btn btn-secondary" id="btnTrack">Track</button>
+                            </div>
+                        </div>
+
+                        <div class="item hidden" id="trackingCard">
+                            <h4>Status: <span id="trackStatus"></span></h4>
+                            <div class="timeline" id="trackTimeline">
+                                <div class="step" data-step="CREATED">Created</div>
+                                <div class="step" data-step="SCHEDULED">Scheduled</div>
+                                <div class="step" data-step="OUT_FOR_DELIVERY">Out for Delivery</div>
+                                <div class="step" data-step="DELIVERED">Delivered</div>
+                            </div>
+                            <small class="muted">
+                                Scheduled: <span id="trackScheduled"></span> |
+                                Updated: <span id="trackUpdated"></span>
+                            </small>
+                            <p><b>Latest Location:</b> <span id="trackLatest"></span></p>
+
+                            <h4>GPS History</h4>
+                            <div class="list" id="trackPoints"></div>
+                        </div>
+
+                        <p class="msg" id="trackingMsg"></p>
+                    </div>
+                </div>
+
+                <!-- Notifications -->
+                <div class="view hidden" id="view-notifications">
+                    <div class="card">
+                        <div class="card-head">
+                            <h3>Notifications (<span id="unreadCount">0</span> unread)</h3>
+                            <div class="row">
+                                <button class="btn btn-secondary" id="btnReloadNotifications">Reload</button>
+                                <button class="btn btn-secondary" id="btnMarkAllRead">Mark all as read</button>
+                            </div>
+                        </div>
+
+                        <div class="list" id="notificationsList"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../shared/api.js"></script>
+    <script src="../shared/auth.js"></script>
+    <script src="../shared/routing.js"></script>
+    <script src="./customer.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,76 @@
+/* Staff theme: slightly more “enterprise” */
+.staff-sidebar {
+    background: radial-gradient(1100px 520px at 25% 0%, rgba(16, 185, 129, 0.25), transparent 60%),
+        #0b1220;
+}
+
+.table-wrap {
+    overflow: auto;
+    margin-top: 12px;
+    border-radius: 14px;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.table th,
+.table td {
+    padding: 12px;
+    border-bottom: 1px solid #eef0f7;
+    text-align: left;
+    font-size: 14px;
+}
+
+.table th {
+    font-size: 12px;
+    letter-spacing: .5px;
+    color: #475569;
+    background: #fbfcff;
+}
+
+.status-pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.status-submitted {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #1d4ed8;
+}
+
+.status-accepted {
+    background: #ecfdf5;
+    border-color: #86efac;
+    color: #065f46;
+}
+
+.status-rejected {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+}
+
+.status-delayed {
+    background: #fffbeb;
+    border-color: #fde68a;
+    color: #92400e;
+}
+
+.action-btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.small {
+    padding: 8px 10px;
+    border-radius: 12px;
+    font-size: 13px;
+}

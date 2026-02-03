@@ -1,0 +1,149 @@
+/* ===== Base ===== */
+:root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --line: #e7e7ef;
+    --primary: #2f6fed;
+    --primary-weak: rgba(47, 111, 237, 0.12);
+    --shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    margin: 0;
+}
+
+p {
+    margin: 0;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+/* ===== Inputs ===== */
+input,
+select {
+    padding: 10px 12px;
+    border: 1px solid #dde2ef;
+    border-radius: 12px;
+    background: #fff;
+    outline: none;
+    min-width: 220px;
+    transition: box-shadow 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+input:focus,
+select:focus {
+    border-color: rgba(47, 111, 237, 0.45);
+    box-shadow: 0 0 0 4px rgba(47, 111, 237, 0.12);
+}
+
+/* ===== Buttons ===== */
+.btn {
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 12px;
+    cursor: pointer;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 650;
+    transition: transform 140ms ease, box-shadow 140ms ease, opacity 140ms ease;
+    box-shadow: 0 8px 18px rgba(47, 111, 237, 0.20);
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn:active {
+    transform: translateY(0px);
+    opacity: 0.92;
+}
+
+.btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    box-shadow: none;
+}
+
+.btn-secondary {
+    background: #eef2ff;
+    color: #1b2b5a;
+    box-shadow: none;
+    border: 1px solid #dfe6ff;
+}
+
+.btn-secondary:hover {
+    transform: translateY(-1px);
+}
+
+/* ===== Cards / List / Rows ===== */
+.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+}
+
+.item {
+    border: 1px solid #eef0f7;
+    background: #fff;
+    border-radius: 14px;
+    padding: 12px;
+    transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+}
+
+.item:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    border-color: rgba(47, 111, 237, 0.25);
+}
+
+.row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.list {
+    display: grid;
+    gap: 10px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Width helper */
+.w-full {
+    width: 100%;
+}
+
+/* Message */
+.msg {
+    margin-top: 8px;
+    color: #b00020;
+}

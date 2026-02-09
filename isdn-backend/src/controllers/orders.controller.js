@@ -50,7 +50,7 @@ async function createOrder(req, res, next) {
       );
 
       if (priceRes.rowCount === 0) {
-        throw new Error("Invalid product");
+        throw new Error(`Invalid product: ${item.productId}`);
       }
 
       const price = priceRes.rows[0].unit_price;
@@ -79,6 +79,12 @@ async function createOrder(req, res, next) {
       data: { orderId, totalAmount: total },
     });
   } catch (err) {
+    if (err.name === "ZodError" || (err.errors && Array.isArray(err.errors))) {
+      return res.status(400).json({
+        success: false,
+        error: { code: "VALIDATION_ERROR", message: "Invalid input", details: err.errors || err },
+      });
+    }
     await pool.query("ROLLBACK").catch(() => { });
     next(err);
   }
@@ -229,44 +235,154 @@ async function acceptOrder(req, res, next) {
   }
 }
 
-async function listMyOrders(req, res, next) {
-  try {
-    const userId = req.user.userId;
+async function rejectOrder(req, res, next) {
+  const orderId = req.params.id;
 
-    const customerRes = await pool.query(
-      `SELECT id FROM isdn.customers WHERE user_id = $1`,
-      [userId]
+  try {
+    await pool.query("BEGIN");
+
+    // 1. Lock order row
+    const orderRes = await pool.query(
+      `SELECT id, status, customer_id
+       FROM isdn.orders
+       WHERE id = $1
+       FOR UPDATE`,
+      [orderId]
     );
 
-    if (customerRes.rowCount === 0) {
-      return res.status(403).json({
+    if (orderRes.rowCount === 0) {
+      await pool.query("ROLLBACK");
+      return res.status(404).json({
         success: false,
-        error: { code: "FORBIDDEN", message: "Not a customer" },
+        error: { code: "NOT_FOUND", message: "Order not found" },
       });
     }
 
-    const customerId = customerRes.rows[0].id;
+    if (orderRes.rows[0].status !== "SUBMITTED") {
+      await pool.query("ROLLBACK");
+      return res.status(400).json({
+        success: false,
+        error: { code: "INVALID_STATE", message: "Order cannot be rejected" },
+      });
+    }
 
-    const result = await pool.query(
-      `SELECT o.id AS order_id,
-              o.status,
-              o.total_amount,
-              o.created_at,
-              o.decided_at,
-              i.invoice_no,
-              i.status AS invoice_status,
-              i.paid_at
-       FROM isdn.orders o
-       LEFT JOIN isdn.invoices i ON i.order_id = o.id
-       WHERE o.customer_id = $1
-       ORDER BY o.created_at DESC`,
-      [customerId]
+    // 2. Update order status
+    await pool.query(
+      `UPDATE isdn.orders
+       SET status = 'REJECTED', decided_at = now()
+       WHERE id = $1`,
+      [orderId]
     );
 
+    // 3. Notify customer: order rejected
+    const userRes = await pool.query(
+      `SELECT user_id FROM isdn.customers WHERE id = $1`,
+      [orderRes.rows[0].customer_id]
+    );
+
+    if (userRes.rowCount > 0) {
+      const customerUserId = userRes.rows[0].user_id;
+      await pool.query(
+        `INSERT INTO isdn.notifications (user_id, title, message, event_type)
+         VALUES ($1, $2, $3, 'ORDER_REJECTED')`,
+        [
+          customerUserId,
+          "Order Rejected",
+          `Your order ${orderId.slice(0, 8)} has been rejected by the RDC.`,
+        ]
+      );
+    }
+
+    await pool.query("COMMIT");
+
+    res.json({ success: true, data: { orderId, status: "REJECTED" } });
+  } catch (err) {
+    await pool.query("ROLLBACK").catch(() => { });
+    next(err);
+  }
+}
+
+async function listOrders(req, res, next) {
+  try {
+    const userId = req.user.userId;
+    const userRole = req.user.role;
+    const { status } = req.query;
+
+    // CUSTOMER LOGIC
+    if (userRole === "CUSTOMER") {
+      const customerRes = await pool.query(
+        `SELECT id FROM isdn.customers WHERE user_id = $1`,
+        [userId]
+      );
+
+      if (customerRes.rowCount === 0) {
+        return res.status(403).json({
+          success: false,
+          error: { code: "FORBIDDEN", message: "Not a customer" },
+        });
+      }
+
+      const customerId = customerRes.rows[0].id;
+      const params = [customerId];
+      let query = `
+        SELECT o.id AS order_id,
+               o.status,
+               o.total_amount,
+               o.created_at,
+               o.decided_at,
+               i.invoice_no,
+               i.status AS invoice_status,
+               i.paid_at,
+               d.status AS delivery_status
+        FROM isdn.orders o
+        LEFT JOIN isdn.invoices i ON i.order_id = o.id
+        LEFT JOIN isdn.deliveries d ON d.order_id = o.id
+        WHERE o.customer_id = $1
+      `;
+
+      if (status) {
+        params.push(status);
+        query += ` AND o.status = $${params.length}`;
+      }
+
+      query += ` ORDER BY o.created_at DESC`;
+
+      const result = await pool.query(query, params);
+      return res.json({ success: true, data: result.rows });
+    }
+
+    // STAFF / ADMIN LOGIC
+    // For now, return all orders filtered by status (if provided)
+    // regardless of RDC assignment, until we have RDC logic.
+    const params = [];
+    let query = `
+      SELECT o.id AS order_id,
+             o.status,
+             o.total_amount,
+             o.created_at,
+             o.decided_at,
+             i.invoice_no,
+             i.status AS invoice_status,
+             i.paid_at,
+             d.status AS delivery_status
+      FROM isdn.orders o
+      LEFT JOIN isdn.invoices i ON i.order_id = o.id
+      LEFT JOIN isdn.deliveries d ON d.order_id = o.id
+    `;
+
+    if (status) {
+      params.push(status);
+      query += ` WHERE o.status = $${params.length}`;
+    }
+
+    query += ` ORDER BY o.created_at DESC`;
+
+    const result = await pool.query(query, params);
     res.json({ success: true, data: result.rows });
+
   } catch (err) {
     next(err);
   }
 }
 
-module.exports = { createOrder, acceptOrder, listMyOrders };
+module.exports = { createOrder, acceptOrder, rejectOrder, listOrders };

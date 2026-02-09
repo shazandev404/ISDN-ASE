@@ -51,11 +51,23 @@ async function updateDelivery(req, res, next) {
       [body.status, orderId]
     );
 
+    // If delivery is complete, update order status too
+    if (body.status === "DELIVERED") {
+      await pool.query(
+        `UPDATE isdn.orders SET status = 'DELIVERED' WHERE id = $1`,
+        [orderId]
+      );
+    }
+
     // Save GPS point (if provided)
     if (typeof body.latitude === "number" && typeof body.longitude === "number") {
       await pool.query(
         `INSERT INTO isdn.delivery_tracking (order_id, latitude, longitude)
-         VALUES ($1, $2, $3)`,
+         VALUES ($1, $2, $3)
+         ON CONFLICT (order_id)
+         DO UPDATE SET latitude = EXCLUDED.latitude,
+                       longitude = EXCLUDED.longitude,
+                       created_at = now()`,
         [orderId, body.latitude, body.longitude]
       );
     }
@@ -104,37 +116,46 @@ async function updateDelivery(req, res, next) {
  * GET /api/v1/deliveries/:orderId
  */
 async function getTracking(req, res, next) {
-  const { orderId } = req.params;
-
   try {
-    const delRes = await pool.query(
-      `SELECT status, scheduled_date, updated_at
+    const { orderId } = req.params;
+
+    const d = await pool.query(
+      `SELECT id, status, scheduled_date, updated_at
        FROM isdn.deliveries
-       WHERE order_id = $1`,
+       WHERE order_id = $1
+       ORDER BY updated_at DESC
+       LIMIT 1`,
       [orderId]
     );
 
-    if (delRes.rowCount === 0) {
+    if (d.rowCount === 0) {
       return res.status(404).json({
         success: false,
         error: { code: "NOT_FOUND", message: "Delivery not found" },
       });
     }
 
-    const gpsRes = await pool.query(
-      `SELECT latitude, longitude, created_at
-       FROM isdn.delivery_tracking
-       WHERE order_id = $1
-       ORDER BY created_at ASC`,
-      [orderId]
+    const delivery = d.rows[0];
+
+    const gps = await pool.query(
+      `SELECT latitude, longitude, recorded_at AS created_at
+       FROM isdn.delivery_tracking_points
+       WHERE delivery_id = $1
+       ORDER BY recorded_at DESC
+       LIMIT 50`,
+      [delivery.id]
     );
 
-    res.json({
+    return res.json({
       success: true,
       data: {
         orderId,
-        delivery: delRes.rows[0],
-        gpsPoints: gpsRes.rows,
+        delivery: {
+          status: delivery.status,
+          scheduled_date: delivery.scheduled_date,
+          updated_at: delivery.updated_at,
+        },
+        gpsPoints: gps.rows,
       },
     });
   } catch (err) {
@@ -142,4 +163,56 @@ async function getTracking(req, res, next) {
   }
 }
 
-module.exports = { updateDelivery, getTracking };
+async function addGpsPoint(req, res, next) {
+  try {
+    const { orderId } = req.params;
+    const { latitude, longitude } = req.body;
+
+    // 1) Find delivery_id by order_id
+    const d = await pool.query(
+      `SELECT id
+       FROM isdn.deliveries
+       WHERE order_id = $1
+       ORDER BY updated_at DESC
+       LIMIT 1`,
+      [orderId]
+    );
+
+    if (d.rowCount === 0) {
+      return res.status(404).json({
+        success: false,
+        error: { code: "NOT_FOUND", message: "Delivery not found" },
+      });
+    }
+
+    const deliveryId = d.rows[0].id;
+
+    // 2) Insert into GPS history (per delivery)
+    await pool.query(
+      `INSERT INTO isdn.delivery_tracking_points (delivery_id, latitude, longitude)
+       VALUES ($1, $2, $3)`,
+      [deliveryId, latitude, longitude]
+    );
+
+    // 3) Upsert latest tracking snapshot (per order)
+    // Ensure one row per order_id
+    await pool.query(
+      `INSERT INTO isdn.delivery_tracking (order_id, latitude, longitude)
+       VALUES ($1, $2, $3)
+       ON CONFLICT (order_id)
+       DO UPDATE SET latitude = EXCLUDED.latitude,
+                     longitude = EXCLUDED.longitude,
+                     created_at = now()`,
+      [orderId, latitude, longitude]
+    );
+
+    return res.json({
+      success: true,
+      data: { orderId, deliveryId, latitude, longitude },
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+module.exports = { updateDelivery, getTracking, addGpsPoint };

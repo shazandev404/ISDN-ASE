@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ISDN Analytics</title>
+    <link rel="stylesheet" href="./admin.css" />
+    <script src="../shared/routing.js"></script>
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="brand">ISDN Admin</div>
+            <nav>
+                <a class="nav" href="./index.html">Dashboard</a>
+                <a class="nav active" href="./analytics.html">Analytics</a>
+                <a class="nav" href="#" onclick="location.href='./index.html'">Back</a>
+            </nav>
+            <button class="btn logout" id="btnLogout">Logout</button>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <h2>Analytics</h2>
+                    <p class="muted">Trends and performance (decision support).</p>
+                </div>
+                <div style="display:flex;gap:10px;align-items:center;">
+                    <select id="days">
+                        <option value="7">Last 7 days</option>
+                        <option value="30" selected>Last 30 days</option>
+                        <option value="90">Last 90 days</option>
+                    </select>
+                    <button class="btn btn-secondary" id="btnRefresh">Refresh</button>
+                </div>
+            </header>
+
+            <section class="grid-kpi">
+                <div class="kpi">
+                    <div class="muted">Orders</div>
+                    <div class="kpi-val" id="kpiOrders">—</div>
+                </div>
+                <div class="kpi">
+                    <div class="muted">Order Value</div>
+                    <div class="kpi-val" id="kpiOrderValue">—</div>
+                </div>
+                <div class="kpi">
+                    <div class="muted">Paid Invoices</div>
+                    <div class="kpi-val" id="kpiPaid">—</div>
+                </div>
+                <div class="kpi">
+                    <div class="muted">Revenue</div>
+                    <div class="kpi-val" id="kpiRevenue">—</div>
+                </div>
+            </section>
+
+            <section class="grid-2">
+                <div class="card">
+                    <div class="card-head">
+                        <h3>Orders Trend</h3>
+                        <button class="btn btn-secondary" id="expOrders">Export CSV</button>
+                    </div>
+                    <div class="content">
+                        <div id="chartOrders"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <h3>Revenue Trend</h3>
+                        <button class="btn btn-secondary" id="expRevenue">Export CSV</button>
+                    </div>
+                    <div class="content">
+                        <div id="chartRevenue"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="grid-2">
+                <div class="card">
+                    <div class="card-head">
+                        <h3>Delivery Performance</h3>
+                        <button class="btn btn-secondary" id="expDelivery">Export CSV</button>
+                    </div>
+                    <div class="content">
+                        <div id="deliverySummary" class="muted"></div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Status</th>
+                                    <th>Count</th>
+                                </tr>
+                            </thead>
+                            <tbody id="deliveryBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <h3>Inventory Health (Low Stock)</h3>
+                        <button class="btn btn-secondary" id="expInv">Export CSV</button>
+                    </div>
+                    <div class="content">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>RDC</th>
+                                    <th>Low Items</th>
+                                </tr>
+                            </thead>
+                            <tbody id="invByRdc"></tbody>
+                        </table>
+                        <div style="height:10px"></div>
+                        <div class="muted">Top 10 low stock items</div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>RDC</th>
+                                    <th>Product</th>
+                                    <th>Qty</th>
+                                </tr>
+                            </thead>
+                            <tbody id="invTop"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <p class="msg" id="msg"></p>
+        </main>
+    </div>
+
+    <script src="../shared/api.js"></script>
+    <script src="./analytics.js"></script>
+</body>
+
+</html>

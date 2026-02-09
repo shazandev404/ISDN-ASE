@@ -27,7 +27,7 @@ async function listProducts(req, res, next) {
     const where = conditions.length ? `WHERE ${conditions.join(" AND ")}` : "";
 
     const result = await pool.query(
-      `SELECT p.id, p.sku, p.name, p.unit_price, p.status,
+      `SELECT p.id, p.sku, p.name, p.unit_price, p.status, p.image_url,
               c.name AS category
        FROM isdn.products p
        LEFT JOIN isdn.categories c ON c.id = p.category_id
@@ -47,7 +47,7 @@ async function getProduct(req, res, next) {
     const { id } = req.params;
 
     const result = await pool.query(
-      `SELECT p.id, p.sku, p.name, p.unit_price, p.status,
+      `SELECT p.id, p.sku, p.name, p.unit_price, p.status, p.image_url,
               c.name AS category
        FROM isdn.products p
        LEFT JOIN isdn.categories c ON c.id = p.category_id

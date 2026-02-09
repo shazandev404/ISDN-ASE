@@ -51,6 +51,11 @@
 
                         <button class="btn w-full" id="btnLogin" type="submit">LOGIN</button>
                         <p class="msg" id="loginMsg"></p>
+
+                        <div class="auth-footer">
+                            <span>New to ISDN?</span>
+                            <a href="#" id="openSignup">Create Customer Account</a>
+                        </div>
                     </form>
 
                     <div class="form-foot muted">
@@ -61,10 +66,96 @@
         </div>
     </div>
 
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal hidden">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3>Create Customer Account</h3>
+                <button class="btn-mini" id="closeSignup">✕</button>
+            </div>
+
+            <form id="signupForm" class="form">
+                <input id="suName" placeholder="Full name" required />
+                <input id="suEmail" placeholder="Email" type="email" required />
+                <input id="suPass" placeholder="Password" type="password" required />
+
+                <input id="suOutlet" placeholder="Outlet name" required />
+                <input id="suPhone" placeholder="Phone" required />
+                <input id="suAddr" placeholder="Address line 1" required />
+                <input id="suDistrict" placeholder="District" required />
+
+                <button class="btn" type="submit" style="width:100%;">Sign Up</button>
+                <p class="msg" id="signupMsg"
+                    style="text-align:center; margin-top:8px; font-weight:500; min-height:20px;"></p>
+            </form>
+        </div>
+    </div>
+
     <script src="./shared/auth.js"></script>
     <script src="./shared/api.js"></script>
     <script src="./shared/routing.js"></script>
     <script>
+        /* Signup Logic */
+        const openSignup = document.getElementById("openSignup");
+        const signupModal = document.getElementById("signupModal");
+        const closeSignup = document.getElementById("closeSignup");
+        const signupForm = document.getElementById("signupForm");
+        const signupMsg = document.getElementById("signupMsg");
+
+        function showSignup(open) {
+            if (signupMsg) signupMsg.textContent = "";
+            if (signupModal) signupModal.classList.toggle("hidden", !open);
+        }
+
+        if (openSignup) {
+            openSignup.addEventListener("click", (e) => {
+                e.preventDefault();
+                showSignup(true);
+            });
+        }
+
+        if (closeSignup) closeSignup.addEventListener("click", () => showSignup(false));
+        if (signupModal) signupModal.addEventListener("click", (e) => { if (e.target === signupModal) showSignup(false); });
+
+        if (signupForm) {
+            signupForm.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                signupMsg.textContent = "Creating account...";
+                signupMsg.style.color = "#fbbf24"; // amber
+
+                const body = {
+                    name: document.getElementById("suName").value.trim(),
+                    email: document.getElementById("suEmail").value.trim(),
+                    password: document.getElementById("suPass").value,
+                    outletName: document.getElementById("suOutlet").value.trim(),
+                    phone: document.getElementById("suPhone").value.trim(),
+                    addressLine1: document.getElementById("suAddr").value.trim(),
+                    district: document.getElementById("suDistrict").value.trim()
+                };
+
+                try {
+                    const res = await fetch("http://localhost:4000/api/v1/auth/register", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(body)
+                    });
+                    const data = await res.json();
+
+                    if (!res.ok || data.success === false) {
+                        throw new Error(data?.error?.message || "Registration failed");
+                    }
+
+                    signupMsg.textContent = "✅ Account created. You can login now.";
+                    signupMsg.style.color = "#4ade80"; // green
+                    signupForm.reset();
+                    setTimeout(() => showSignup(false), 2000);
+                } catch (err) {
+                    signupMsg.textContent = "❌ " + (err.message || "Registration failed");
+                    signupMsg.style.color = "#f87171"; // red
+                }
+            });
+        }
+
         // A) Auto-route if token already exists
         autoRouteIfLoggedIn();
 

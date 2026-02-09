@@ -1,0 +1,43 @@
+/* CSS appended for Inventory Panel */
+
+.kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.kpi {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 12px;
+}
+
+.kpi-val {
+    font-size: 22px;
+    font-weight: 900;
+    margin-top: 4px;
+}
+
+.row-low td {
+    background: #fffbeb;
+}
+
+.badge-low {
+    background: #f59e0b;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 12px;
+}
+
+.badge-ok {
+    background: #16a34a;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 12px;
+}

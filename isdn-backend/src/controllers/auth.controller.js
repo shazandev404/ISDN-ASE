@@ -97,14 +97,19 @@ async function login(req, res, next) {
     try {
         const body = loginSchema.parse(req.body);
 
-        const result = await pool.query(
-            `SELECT u.id, u.name, u.email, u.password_hash, r.name AS role
-       FROM isdn.users u
-       JOIN isdn.roles r ON r.id = u.role_id
-       WHERE u.email = $1 AND u.status = 'ACTIVE'
-       LIMIT 1`,
-            [body.email]
-        );
+        const q = `
+          SELECT
+            u.id,
+            u.email,
+            u.password_hash,
+            r.name AS role,
+            u.rdc_id
+          FROM isdn.users u
+          JOIN isdn.roles r ON r.id = u.role_id
+          WHERE u.email = $1
+          LIMIT 1
+        `;
+        const result = await pool.query(q, [body.email]);
 
         if (result.rowCount === 0) {
             return res.status(401).json({
@@ -123,13 +128,28 @@ async function login(req, res, next) {
             });
         }
 
-        const token = signToken({ userId: user.id, role: user.role });
+        // Ensure role is present
+        if (!user.role) {
+            console.error("Login failed: User has no role assigned", user);
+            return res.status(500).json({ success: false, error: "Misconfigured user account" });
+        }
+
+        const token = signToken({
+            userId: user.id,
+            role: user.role,
+            rdcId: user.rdc_id || null,
+        });
 
         return res.json({
             success: true,
             data: {
                 token,
-                user: { id: user.id, name: user.name, email: user.email, role: user.role },
+                user: {
+                    id: user.id,
+                    email: user.email,
+                    role: user.role,
+                    rdcId: user.rdc_id || null,
+                },
             },
         });
     } catch (err) {
@@ -143,4 +163,21 @@ async function login(req, res, next) {
     }
 }
 
-module.exports = { registerCustomer, login };
+async function getMe(req, res, next) {
+    try {
+        return res.json({
+            success: true,
+            data: {
+                user: {
+                    id: req.user.userId,
+                    role: req.user.role,
+                    rdcId: req.user.rdcId || null
+                }
+            }
+        });
+    } catch (err) {
+        next(err);
+    }
+}
+
+module.exports = { registerCustomer, login, getMe };

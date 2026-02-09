@@ -10,11 +10,21 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="../shared/styles.css" />
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="./customer.css" />
+    <link rel="stylesheet" href="./shop.css" />
+    <link rel="stylesheet" href="./orders.css" />
+    <link rel="stylesheet" href="./tracking.css" />
+    <link rel="stylesheet" href="./notifications.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 </head>
 
 <body>
     <div class="app">
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
         <!-- Sidebar -->
         <aside class="sidebar">
             <div class="brand">
@@ -46,9 +56,12 @@
         <main class="main">
             <!-- Topbar -->
             <header class="topbar">
-                <div>
-                    <h1 id="pageTitle">Dashboard</h1>
-                    <p class="muted" id="pageSubtitle">Your activity at a glance.</p>
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <button class="mobile-nav-toggle" id="btnMobileNav">☰</button>
+                    <div>
+                        <h1 id="pageTitle">Dashboard</h1>
+                        <p class="muted" id="pageSubtitle">Your activity at a glance.</p>
+                    </div>
                 </div>
 
                 <div class="topbar-actions">
@@ -126,94 +139,278 @@
 
                 <!-- Products -->
                 <div class="view hidden" id="view-products">
-                    <div class="card">
-                        <div class="card-head">
-                            <h3>Browse Products</h3>
-                            <div class="row">
-                                <select id="categorySelect"></select>
-                                <input id="searchBox" placeholder="Search product name or SKU..." />
-                                <button class="btn btn-secondary" id="btnReloadProducts">Reload</button>
-                            </div>
-                        </div>
-
-                        <div class="grid-products" id="productsList"></div>
-
-                        <div class="cart">
-                            <div class="cart-head">
-                                <h3>Cart</h3>
-                                <div class="row">
-                                    <select id="rdcSelect"></select>
-                                    <button class="btn" id="btnPlaceOrder">Place Order</button>
+                    <div class="shop-layout">
+                        <!-- Left: Products -->
+                        <div class="products-section">
+                            <div class="shop-header">
+                                <h2>Browse Products</h2>
+                                <div class="shop-filters">
+                                    <select id="categorySelect"></select>
+                                    <input id="searchBox" placeholder="Search product name or SKU..." />
+                                    <button class="btn btn-secondary" id="btnReloadProducts">Reload</button>
                                 </div>
                             </div>
 
-                            <div class="list" id="cartList"></div>
-                            <p class="msg" id="orderMsg"></p>
+                            <div class="grid-products" id="productsList"></div>
+                        </div>
+
+                        <!-- Right: Cart -->
+                        <div class="cart-section">
+                            <div class="cart-card">
+                                <div class="cart-head">
+                                    <h3>Shopping Cart</h3>
+                                    <span class="badge info" id="cartCountBadge">0 Item</span>
+                                </div>
+
+                                <div class="cart-rdc">
+                                    <label>Delivery Distribution Center</label>
+                                    <select id="rdcSelect"></select>
+                                </div>
+
+                                <div class="cart-items" id="cartList"></div>
+
+                                <div class="cart-footer">
+                                    <div
+                                        style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:14px; color:#64748b;">
+                                        <span>Subtotal</span>
+                                        <span id="cartSubtotal">LKR 0.00</span>
+                                    </div>
+                                    <div
+                                        style="display:flex; justify-content:space-between; margin-bottom:20px; font-size:14px; color:#64748b;">
+                                        <span>Tax (0%)</span>
+                                        <span>LKR 0.00</span>
+                                    </div>
+                                    <div class="cart-total">
+                                        <span>Total Amount</span>
+                                        <span id="cartTotalVal" style="color:#4f46e5;">LKR 0.00</span>
+                                    </div>
+                                    <button class="btn-primary" id="btnPlaceOrder">Place Order →</button>
+                                    <p class="msg" id="orderMsg"></p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Orders -->
                 <div class="view hidden" id="view-orders">
-                    <div class="card">
-                        <div class="card-head">
-                            <h3>My Orders</h3>
-                            <button class="btn btn-secondary" id="btnReloadOrders">Reload</button>
+                    <div class="orders-layout">
+                        <!-- Header & Filters -->
+                        <div class="orders-header">
+                            <div class="orders-filters">
+                                <button class="filter-pill active" data-filter="ALL">All Orders</button>
+                                <button class="filter-pill" data-filter="PENDING">Pending</button>
+                                <button class="filter-pill" data-filter="COMPLETED">Completed</button>
+                                <button class="filter-pill" data-filter="REJECTED">Rejected</button>
+                            </div>
+                            <button class="btn btn-secondary" id="btnReloadOrders">
+                                <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                </svg>
+                                Reload
+                            </button>
                         </div>
-                        <div class="list" id="ordersList"></div>
-                        <p class="muted" id="ordersEmpty"></p>
+
+                        <!-- Orders List -->
+                        <div class="orders-list" id="ordersList"></div>
+                        <p class="muted" id="ordersEmpty" style="text-align:center; padding: 40px;"></p>
                     </div>
                 </div>
 
                 <!-- Tracking -->
-                <div class="view hidden" id="view-tracking">
-                    <div class="card">
-                        <div class="card-head">
-                            <h3>Track Delivery</h3>
-                            <div class="row">
-                                <input id="trackOrderId" placeholder="Order ID" />
-                                <button class="btn btn-secondary" id="btnTrack">Track</button>
+                <div class="view hidden" id="view-tracking" style="height: 100%;">
+                    <div class="tracking-layout">
+                        <!-- Header -->
+                        <div class="tracking-header">
+                            <div class="tracking-title">
+                                <h2>Tracking</h2>
+                                <p class="muted">Track delivery status and GPS updates in real-time.</p>
+                            </div>
+                            <div class="tracking-search">
+                                <input id="trackOrderId" placeholder="Order ID (e.g. 47404...)" />
+                                <button id="btnTrack">Track</button>
                             </div>
                         </div>
 
-                        <div class="item hidden" id="trackingCard">
-                            <h4>Status: <span id="trackStatus"></span></h4>
-                            <div class="timeline" id="trackTimeline">
-                                <div class="step" data-step="CREATED">Created</div>
-                                <div class="step" data-step="SCHEDULED">Scheduled</div>
-                                <div class="step" data-step="OUT_FOR_DELIVERY">Out for Delivery</div>
-                                <div class="step" data-step="DELIVERED">Delivered</div>
-                            </div>
-                            <small class="muted">
-                                Scheduled: <span id="trackScheduled"></span> |
-                                Updated: <span id="trackUpdated"></span>
-                            </small>
-                            <p><b>Latest Location:</b> <span id="trackLatest"></span></p>
+                        <!-- Main Content -->
+                        <div class="tracking-content hidden" id="trackingResult">
+                            <!-- Left: Status Panel -->
+                            <div class="status-panel">
+                                <div class="glass-panel live-status-card">
+                                    <div>
+                                        <div class="status-main">
+                                            <h3>Live Status</h3>
+                                            <h1 id="trackStatusHead">
+                                                PROCESSING <span class="status-dot"></span>
+                                            </h1>
+                                            <div class="muted" style="font-size:13px; margin-top:4px;">
+                                                Scheduled: <span id="trackScheduledVal">Nov 24, 2024</span>
+                                            </div>
+                                        </div>
 
-                            <h4>GPS History</h4>
-                            <div class="list" id="trackPoints"></div>
+                                        <!-- Stepper -->
+                                        <div class="track-stepper">
+                                            <div class="ts-step" data-step="CREATED">
+                                                <div class="ts-icon">📦</div>
+                                                <div class="ts-label">Created</div>
+                                            </div>
+                                            <div class="ts-step" data-step="SCHEDULED">
+                                                <div class="ts-icon">📅</div>
+                                                <div class="ts-label">Scheduled</div>
+                                            </div>
+                                            <div class="ts-step" data-step="OUT_FOR_DELIVERY">
+                                                <div class="ts-icon">🚚</div>
+                                                <div class="ts-label">Transit</div>
+                                            </div>
+                                            <div class="ts-step" data-step="DELIVERED">
+                                                <div class="ts-icon">🏠</div>
+                                                <div class="ts-label">Delivered</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="info-grid">
+                                            <div class="info-box">
+                                                <div class="info-label">🕒 Last Update</div>
+                                                <div class="info-val" id="trackLastUpdate">—</div>
+                                            </div>
+                                            <div class="info-box">
+                                                <div class="info-label">📍 Coordinates</div>
+                                                <div class="info-val" id="trackCoords">—, —</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div style="margin-top: 32px;">
+                                        <h4
+                                            style="font-size:12px; font-weight:700; color:#2563eb; text-transform:uppercase; margin-bottom:16px;">
+                                            • Live History
+                                        </h4>
+                                        <div class="history-section">
+                                            <div class="history-list" id="trackHistoryList">
+                                                <!-- Dynamic Items -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right: Map Panel -->
+                            <div class="map-panel">
+                                <!-- Driver Info -->
+                                <div class="glass-panel driver-card">
+                                    <div class="driver-info">
+                                        <div class="driver-avatar">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                                <path
+                                                    d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                                            </svg>
+                                        </div>
+                                        <div class="driver-meta">
+                                            <h4>Assigned Driver</h4>
+                                            <h3>Alex Thompson</h3>
+                                        </div>
+                                    </div>
+                                    <div class="driver-actions">
+                                        <button class="btn-circle">📞</button>
+                                        <button class="btn-circle">💬</button>
+                                    </div>
+                                </div>
+
+                                <!-- Map Area -->
+                                <div class="map-container">
+                                    <div id="map"></div>
+
+                                    <!-- Overlays -->
+                                    <div class="map-controls">
+                                        <button class="map-btn" onclick="map.zoomIn()">+</button>
+                                        <button class="map-btn" onclick="map.zoomOut()">−</button>
+                                    </div>
+
+                                    <div class="map-dest-card">
+                                        <div class="dest-icon">📍</div>
+                                        <div>
+                                            <div
+                                                style="font-size:10px; color:#64748b; font-weight:700; text-transform:uppercase;">
+                                                Destination</div>
+                                            <div style="font-size:13px; font-weight:700; color:#0f172a;">821 Highview
+                                                St, Colombo</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
-                        <p class="msg" id="trackingMsg"></p>
+                        <p class="msg" id="trackingMsg"
+                            style="text-align: center; margin-top: 40px; color: #64748b; font-weight: 500;">
+                            Enter an Order ID above to start tracking.
+                        </p>
                     </div>
                 </div>
 
                 <!-- Notifications -->
                 <div class="view hidden" id="view-notifications">
-                    <div class="card">
-                        <div class="card-head">
-                            <h3>Notifications (<span id="unreadCount">0</span> unread)</h3>
-                            <div class="row">
-                                <button class="btn btn-secondary" id="btnReloadNotifications">Reload</button>
-                                <button class="btn btn-secondary" id="btnMarkAllRead">Mark all as read</button>
+                    <div class="notif-layout">
+                        <div class="notif-header">
+                            <div class="notif-title">
+                                <h2>Notifications</h2>
+                                <p>Messages and system updates from the platform.</p>
+                            </div>
+                            <div class="notif-actions">
+                                <div class="pill">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                                    </svg>
+                                    <span>Unread</span>
+                                    <b id="pageUnreadCount" class="badge-count">0</b>
+                                </div>
+                                <button class="btn-pill" id="btnReloadNotifications">
+                                    🔄 Reload
+                                </button>
+                                <button class="btn-pill primary" id="btnMarkAllRead">
+                                    Mark all as read
+                                </button>
                             </div>
                         </div>
 
-                        <div class="list" id="notificationsList"></div>
+                        <div id="notificationsList" style="display: flex; flex-direction: column; gap: 8px;"></div>
+
+                        <div style="text-align: center; margin-top: 24px;">
+                            <button class="load-history-btn">View notification history</button>
+                        </div>
                     </div>
                 </div>
             </section>
         </main>
+    </div>
+
+    <!-- Invoice Modal -->
+    <div id="invoiceModal" class="modal hidden">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3>Invoice</h3>
+                <button id="closeInvoice" class="btn-mini">✕</button>
+            </div>
+
+            <div id="invoiceInfo" class="muted">Loading...</div>
+
+            <div style="margin-top:12px;">
+                <label class="muted">Payment Method</label>
+                <select id="payMethod"
+                    style="width: 100%; padding: 8px; margin-top: 4px; border-radius: 6px; border: 1px solid #ccc;">
+                    <option value="MOCK_CARD">MOCK_CARD</option>
+                    <option value="MOCK_BANK">MOCK_BANK</option>
+                </select>
+
+                <input id="payRef" placeholder="Transaction Ref (optional)"
+                    style="margin-top:8px; width:100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc;" />
+                <button id="btnPayNow" class="btn-primary" style="margin-top:10px; width:100%;">Pay Now</button>
+
+                <p id="invoiceMsg" class="msg" style="margin-top: 8px; font-weight: 500;"></p>
+            </div>
+        </div>
     </div>
 
     <script src="../shared/api.js"></script>

@@ -1,0 +1,184 @@
+[2026-02-07T13:24:00.176Z] Error: Invalid product
+    at createOrder (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\orders.controller.js:53:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+[2026-02-07T13:24:01.789Z] Error: Invalid product
+    at createOrder (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\orders.controller.js:53:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+[2026-02-07T13:33:02.846Z] Error: Invalid product
+    at createOrder (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\orders.controller.js:53:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+[2026-02-07T13:49:10.333Z] Error: Invalid product
+    at createOrder (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\orders.controller.js:53:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+[2026-02-07T15:02:40.580Z] error: there is no unique or exclusion constraint matching the ON CONFLICT specification
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async addGpsPoint (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\deliveries.controller.js:187:5)
+[2026-02-07T15:09:00.760Z] error: there is no unique or exclusion constraint matching the ON CONFLICT specification
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async addGpsPoint (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\deliveries.controller.js:187:5)
+[2026-02-07T15:09:11.053Z] error: there is no unique or exclusion constraint matching the ON CONFLICT specification
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async addGpsPoint (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\deliveries.controller.js:187:5)
+[2026-02-07T16:26:35.351Z] error: there is no unique or exclusion constraint matching the ON CONFLICT specification
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async addGpsPoint (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\deliveries.controller.js:187:5)
+[2026-02-07T16:26:40.823Z] error: there is no unique or exclusion constraint matching the ON CONFLICT specification
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async addGpsPoint (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\deliveries.controller.js:187:5)
+[2026-02-07T16:45:45.909Z] error: there is no unique or exclusion constraint matching the ON CONFLICT specification
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async addGpsPoint (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\deliveries.controller.js:187:5)
+[2026-02-07T16:46:11.576Z] error: there is no unique or exclusion constraint matching the ON CONFLICT specification
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async addGpsPoint (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\deliveries.controller.js:187:5)
+[2026-02-07T17:11:09.189Z] error: invalid input syntax for type uuid: "936eb4a7-dd0f-4f75-8753-88f54f99"
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async getTracking (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\deliveries.controller.js:114:15)
+[2026-02-07T17:14:58.950Z] error: there is no unique or exclusion constraint matching the ON CONFLICT specification
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async addGpsPoint (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\deliveries.controller.js:191:5)
+[2026-02-07T17:21:21.218Z] error: invalid input syntax for type uuid: "5b49d611-9285-435c-a1ef-a5443d46392c5b49d611-9285-435c-a1ef-a5443d46392c"
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async getTracking (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\deliveries.controller.js:114:15)
+[2026-02-07T17:21:45.685Z] error: invalid input syntax for type uuid: "5b49d611-9285-435c-a1ef-a5443d46392c5b49d611-9285-435c-a1ef-a5443d46392c"
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async getTracking (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\deliveries.controller.js:114:15)
+[2026-02-07T17:23:27.334Z] error: there is no unique or exclusion constraint matching the ON CONFLICT specification
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async addGpsPoint (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\deliveries.controller.js:191:5)
+[2026-02-07T19:18:26.986Z] error: column st.product_id does not exist
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async exports.getTransferRequests (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\stock.controller.js:16:24)
+[2026-02-07T19:19:24.602Z] error: column "product_id" of relation "stock_transfers" does not exist
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async exports.createTransferRequest (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\stock.controller.js:67:24)
+[2026-02-07T19:25:38.956Z] error: column "product_id" of relation "stock_transfers" does not exist
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async exports.createTransferRequest (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\stock.controller.js:67:24)
+[2026-02-07T19:25:50.233Z] error: column st.product_id does not exist
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async exports.getTransferRequests (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\stock.controller.js:16:24)
+[2026-02-07T19:25:53.886Z] error: column st.product_id does not exist
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async exports.getTransferRequests (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\stock.controller.js:16:24)
+[2026-02-07T19:25:55.004Z] error: column st.product_id does not exist
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async exports.getTransferRequests (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\stock.controller.js:16:24)
+[2026-02-07T19:25:55.278Z] error: column st.product_id does not exist
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async exports.getTransferRequests (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\stock.controller.js:16:24)
+[2026-02-07T19:25:56.019Z] error: column st.product_id does not exist
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async exports.getTransferRequests (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\stock.controller.js:16:24)
+[2026-02-07T19:26:31.296Z] error: column "product_id" of relation "stock_transfers" does not exist
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async exports.createTransferRequest (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\stock.controller.js:67:24)
+[2026-02-07T19:27:09.645Z] error: column "product_id" of relation "stock_transfers" does not exist
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async exports.createTransferRequest (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\stock.controller.js:67:24)
+[2026-02-07T19:27:25.064Z] error: column st.product_id does not exist
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async exports.getTransferRequests (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\stock.controller.js:16:24)
+[2026-02-07T19:34:19.691Z] error: column "requesting_rdc_id" of relation "stock_transfers" does not exist
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async exports.createTransferRequest (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\stock.controller.js:67:24)
+[2026-02-07T19:34:32.828Z] error: operator does not exist: integer = uuid
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async exports.getTransferRequests (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\stock.controller.js:16:24)
+[2026-02-07T19:35:06.207Z] error: column "requesting_rdc_id" of relation "stock_transfers" does not exist
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async exports.createTransferRequest (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\stock.controller.js:67:24)
+[2026-02-07T19:43:19.212Z] error: column "quantity" of relation "stock_transfers" does not exist
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async exports.createTransferRequest (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\stock.controller.js:71:24)
+[2026-02-07T19:53:48.419Z] error: invalid input syntax for type integer: "undefined"
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async exports.createTransferRequest (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\stock.controller.js:71:24)
+[2026-02-07T19:55:12.798Z] error: operator does not exist: integer = uuid
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async exports.getTransferRequests (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\stock.controller.js:16:24)
+[2026-02-08T02:46:59.881Z] error: invalid input syntax for type integer: "undefined"
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async exports.createTransferRequest (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\stock.controller.js:71:24)
+[2026-02-08T02:47:08.198Z] error: operator does not exist: integer = uuid
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async exports.getTransferRequests (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\stock.controller.js:16:24)
+[2026-02-08T03:11:18.854Z] error: column p.category does not exist
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async exports.getTransferRequests (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\stock.controller.js:16:24)
+[2026-02-08T11:55:03.775Z] error: invalid input syntax for type uuid: "undefined"
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async exports.createTransferRequest (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\stock.controller.js:72:24)
+[2026-02-08T11:55:27.577Z] error: invalid input syntax for type uuid: "undefined"
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async exports.createTransferRequest (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\stock.controller.js:72:24)
+[2026-02-08T11:59:33.615Z] error: invalid input syntax for type uuid: "undefined"
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async exports.createTransferRequest (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\stock.controller.js:72:24)
+[2026-02-08T12:03:54.051Z] error: invalid input syntax for type uuid: "undefined"
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async exports.createTransferRequest (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\stock.controller.js:72:24)
+[2026-02-08T12:03:56.426Z] error: invalid input syntax for type uuid: "undefined"
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async exports.createTransferRequest (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\stock.controller.js:72:24)
+[2026-02-08T12:12:16.728Z] error: invalid input syntax for type uuid: "undefined"
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async exports.createTransferRequest (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\stock.controller.js:72:24)
+[2026-02-08T12:12:19.772Z] error: invalid input syntax for type uuid: "undefined"
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async exports.createTransferRequest (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\stock.controller.js:72:24)
+[2026-02-08T12:14:17.103Z] error: invalid input syntax for type uuid: "undefined"
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async exports.createTransferRequest (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\stock.controller.js:72:24)
+[2026-02-08T12:20:53.051Z] error: invalid input syntax for type uuid: "undefined"
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async exports.createTransferRequest (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\stock.controller.js:75:24)
+[2026-02-08T17:41:44.757Z] error: there is no unique or exclusion constraint matching the ON CONFLICT specification
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async addGpsPoint (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\deliveries.controller.js:199:5)
+[2026-02-08T17:43:41.077Z] error: there is no unique or exclusion constraint matching the ON CONFLICT specification
+    at D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async addGpsPoint (D:\My Folder\Assingment\Degree\Subject\Advance SE\ISBN\isdn-backend\src\controllers\deliveries.controller.js:199:5)

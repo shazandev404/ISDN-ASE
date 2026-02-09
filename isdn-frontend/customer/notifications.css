@@ -1,0 +1,284 @@
+/* Notification View Layout */
+.notif-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Header */
+.notif-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.notif-title h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.notif-title p {
+    color: #64748b;
+    font-size: 15px;
+}
+
+.notif-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.btn-pill {
+    padding: 8px 16px;
+    border-radius: 99px;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    color: #334155;
+}
+
+.btn-pill:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+.btn-pill.primary {
+    background: #0f172a;
+    color: #fff;
+    border-color: #0f172a;
+}
+
+.btn-pill.primary:hover {
+    background: #1e293b;
+}
+
+.badge-count {
+    background: #ef4444;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 99px;
+    min-width: 18px;
+    text-align: center;
+}
+
+/* Date Divider */
+.date-divider {
+    display: flex;
+    align-items: center;
+    margin: 16px 0;
+    gap: 16px;
+}
+
+.date-divider span {
+    font-size: 12px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.date-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e2e8f0;
+}
+
+/* Notification Card */
+.notif-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    gap: 20px;
+    position: relative;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+    border: 1px solid #f1f5f9;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-bottom: 16px;
+}
+
+.notif-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.04);
+}
+
+/* Unread Dot */
+.notif-unread-dot {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 8px;
+    height: 8px;
+    background: #3b82f6;
+    border-radius: 50%;
+}
+
+/* Icon */
+.notif-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+/* Variants */
+.notif-icon.delivery {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.notif-icon.accepted {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.notif-icon.rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.notif-icon.info {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+/* Content */
+.notif-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.notif-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.notif-title-text {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.notif-time {
+    font-size: 12px;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.notif-tags {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.tag-pill {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+}
+
+.tag-pill.success {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #bbf7d0;
+}
+
+.tag-pill.error {
+    background: #fee2e2;
+    color: #991b1b;
+    border-color: #fecaca;
+}
+
+.tag-pill.info {
+    background: #dbeafe;
+    color: #1e40af;
+    border-color: #bfdbfe;
+}
+
+.notif-body {
+    font-size: 15px;
+    color: #334155;
+    line-height: 1.5;
+}
+
+/* History Button */
+.load-history-btn {
+    align-self: center;
+    margin-top: 16px;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    padding: 12px 32px;
+    border-radius: 99px;
+    color: #475569;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+
+/* Responsive */
+@media (max-width: 640px) {
+    .notif-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    .notif-actions {
+        justify-content: space-between;
+    }
+
+    .notif-card {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .notif-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+    }
+
+    .notif-top {
+        flex-direction: column;
+        gap: 4px;
+        align-items: flex-start;
+    }
+
+    .notif-time {
+        order: -1;
+        /* Show time above title? or keep below? usually below is fine. */
+        order: 0;
+        font-size: 11px;
+        opacity: 0.7;
+    }
+}

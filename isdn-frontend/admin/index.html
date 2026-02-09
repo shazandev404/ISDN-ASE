@@ -1,28 +1,599 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8" />
-    <title>ISDN Admin Portal</title>
-    <link rel="stylesheet" href="../shared/styles.css" />
-    <link rel="stylesheet" href="admin.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISDN Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./admin.css" />
 </head>
 
 <body>
-    <div class="container">
-        <header class="header">
-            <h1>ISDN Admin Portal</h1>
-            <button id="btnLogout" class="btn btn-secondary">Logout</button>
-        </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <i class="ri-admin-fill"></i> <span></span>ISDN Admin</span>
+      </div>
+      <nav>
+        <a class="nav active" href="#" data-view="dashboard">
+          <i class="ri-dashboard-line"></i> <span>Dashboard</span>
+        </a>
+        <a class="nav" href="#" data-view="analytics">
+          <i class="ri-bar-chart-box-line"></i> <span>Analytics</span>
+        </a>
+        <a class="nav" href="#" data-view="staff">
+          <i class="ri-team-line"></i> <span>Staff</span>
+        </a>
+        <a class="nav" href="#" data-view="users">
+          <i class="ri-user-settings-line"></i> <span>Users</span>
+        </a>
+        <a class="nav" href="#" data-view="deliveries">
+          <i class="ri-truck-line"></i> <span>Deliveries</span>
+        </a>
+        <a class="nav" href="#" data-view="billing">
+          <i class="ri-money-dollar-circle-line"></i> <span>Billing</span>
+        </a>
+      </nav>
+      <button class="btn logout" id="btnLogout">
+        <i class="ri-logout-box-r-line"></i> <span>Logout</span>
+      </button>
+    </aside>
 
-        <section id="viewApp">
-            <p>Welcome, Admin.</p>
-            <!-- Admin features will go here -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="pageTitle">Dashboard</h2>
+          <p class="muted" id="pageDesc">System overview and performance.</p>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <select id="analyticsDays" class="hidden">
+            <option value="7">Last 7 days</option>
+            <option value="30" selected>Last 30 days</option>
+            <option value="90">Last 90 days</option>
+          </select>
+          <button class="btn btn-secondary" id="btnRefresh">
+            <i class="ri-refresh-line"></i> Refresh
+          </button>
+        </div>
+      </header>
+
+      <!-- Dashboard View (default) -->
+      <div id="view-dashboard">
+        <section class="grid-kpi">
+          <div class="kpi">
+            <div class="muted">Total Revenue</div>
+            <div class="kpi-val" id="kpiRevenue">—</div>
+            <div class="kpi-icon"><i class="ri-money-dollar-circle-fill"></i></div>
+          </div>
+          <div class="kpi">
+            <div class="muted">Paid Invoices</div>
+            <div class="kpi-val" id="kpiPaid">—</div>
+            <div class="kpi-icon"><i class="ri-bill-fill"></i></div>
+          </div>
+          <div class="kpi">
+            <div class="muted">Total Orders</div>
+            <div class="kpi-val" id="kpiOrders">—</div>
+            <div class="kpi-icon"><i class="ri-shopping-cart-2-fill"></i></div>
+          </div>
+          <div class="kpi">
+            <div class="muted">Customers</div>
+            <div class="kpi-val" id="kpiCustomers">—</div>
+            <div class="kpi-icon"><i class="ri-user-heart-fill"></i></div>
+          </div>
         </section>
-    </div>
-    <script src="../shared/api.js"></script>
-    <script src="../shared/auth.js"></script>
-    <script src="admin.js"></script>
+
+        <!-- 6.4.3 System Alerts -->
+        <section class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h3><i class="ri-alarm-warning-line"></i> System Alerts</h3>
+              <span class="muted">Operational exceptions</span>
+            </div>
+            <div class="content" id="alertsBox"></div>
+          </div>
+        </section>
+
+        <section class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h3><i class="ri-team-line"></i> Staff Breakdown</h3>
+              <span class="muted">Counts by role</span>
+            </div>
+            <div class="content">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Role</th>
+                    <th>Count</th>
+                  </tr>
+                </thead>
+                <tbody id="staffBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3><i class="ri-truck-line"></i> Delivery Performance</h3>
+              <span class="muted">Counts by status</span>
+            </div>
+            <div class="content">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Status</th>
+                    <th>Count</th>
+                  </tr>
+                </thead>
+                <tbody id="deliveryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3><i class="ri-file-list-3-line"></i> Recent Paid Invoices</h3>
+                <span class="muted">Last 5</span>
+              </div>
+              <button class="btn btn-secondary" id="btnExportInvoices">
+                <i class="ri-download-2-line"></i> Export CSV
+              </button>
+            </div>
+            <div class="content">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Invoice</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Paid At</th>
+                  </tr>
+                </thead>
+                <tbody id="invBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3><i class="ri-time-line"></i> Recent Deliveries</h3>
+                <span class="muted">Last 5 updates</span>
+              </div>
+
+              <button class="btn btn-secondary" id="btnExportDeliveries">Export CSV</button>
+            </div>
+            <div class="content">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Order</th>
+                    <th>Status</th>
+                    <th>Scheduled</th>
+                    <th>Updated</th>
+                  </tr>
+                </thead>
+                <tbody id="delRecentBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Deliveries View -->
+      <section id="view-deliveries" class="hidden">
+        <div class="card">
+          <div class="card-head">
+            <div style="display:flex;gap:10px;align-items:center;">
+              <button class="btn btn-secondary" id="tabDeliveries">
+                <i class="ri-road-map-line"></i> Delivery Monitor
+              </button>
+              <button class="btn btn-secondary" id="tabProducts">
+                <i class="ri-shopping-bag-3-line"></i> Products
+              </button>
+            </div>
+            <span class="muted" id="tabHint">Delivery Monitor</span>
+          </div>
+
+          <div class="content">
+            <!-- Deliveries Sub-view -->
+            <div id="subview-deliveries">
+              <div class="form-grid" style="grid-template-columns: 1fr 1fr 1fr 1fr;">
+                <select id="dStatus">
+                  <option value="">All Status</option>
+                  <option value="CREATED">CREATED</option>
+                  <option value="SCHEDULED">SCHEDULED</option>
+                  <option value="OUT_FOR_DELIVERY">OUT_FOR_DELIVERY</option>
+                  <option value="DELIVERED">DELIVERED</option>
+                  <option value="DELAYED">DELAYED</option>
+                  <option value="FAILED">FAILED</option>
+                </select>
+
+                <select id="dRdc">
+                  <option value="">All RDCs</option>
+                </select>
+
+                <input id="dSearch" placeholder="Search order id..." />
+                <button class="btn" id="btnExportDel">
+                  <i class="ri-download-2-line"></i> Export CSV
+                </button>
+              </div>
+
+              <p class="msg" id="delMsg"></p>
+
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Order</th>
+                      <th>Status</th>
+                      <th>RDC</th>
+                      <th>Scheduled</th>
+                      <th>Updated</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="delBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Products Sub-view -->
+            <div id="subview-products" class="hidden">
+              <div class="form-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+                <input id="pSku" placeholder="SKU (optional)" />
+                <input id="pName" placeholder="Product name" />
+                <select id="pCategory"></select>
+                <input id="pPrice" placeholder="Unit price (e.g. 650.00)" />
+                <select id="pStatus">
+                  <option value="ACTIVE" selected>ACTIVE</option>
+                  <option value="INACTIVE">INACTIVE</option>
+                </select>
+                <input type="file" id="pImg" accept="image/*" />
+              </div>
+
+              <div style="display:flex; gap:10px; margin:10px 0;">
+                <button class="btn" id="btnCreateProduct">
+                  <i class="ri-add-line"></i> Add Product
+                </button>
+                <button class="btn btn-secondary" id="btnLoadAll">
+                  <i class="ri-list-check"></i> Show All (incl inactive)
+                </button>
+                <button class="btn btn-secondary" id="btnLoadActive">
+                  <i class="ri-eye-line"></i> Show Active
+                </button>
+              </div>
+
+              <p class="msg" id="prodMsg"></p>
+
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>SKU</th>
+                      <th>Name</th>
+                      <th>Category</th>
+                      <th>Price</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="prodBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Analytics View -->
+      <section id="view-analytics" class="hidden">
+        <section class="grid-kpi">
+          <div class="kpi">
+            <div class="muted">Orders</div>
+            <div class="kpi-val" id="anaKpiOrders">—</div>
+            <div class="kpi-icon"><i class="ri-shopping-cart-2-fill"></i></div>
+          </div>
+          <div class="kpi">
+            <div class="muted">Order Value</div>
+            <div class="kpi-val" id="anaKpiOrderValue">—</div>
+            <div class="kpi-icon"><i class="ri-currency-line"></i></div>
+          </div>
+          <div class="kpi">
+            <div class="muted">Paid Invoices</div>
+            <div class="kpi-val" id="anaKpiPaid">—</div>
+            <div class="kpi-icon"><i class="ri-bill-fill"></i></div>
+          </div>
+          <div class="kpi">
+            <div class="muted">Revenue</div>
+            <div class="kpi-val" id="anaKpiRevenue">—</div>
+            <div class="kpi-icon"><i class="ri-money-dollar-circle-fill"></i></div>
+          </div>
+        </section>
+
+        <section class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h3><i class="ri-line-chart-line"></i> Orders Trend</h3>
+              <button class="btn btn-secondary" id="anaExpOrders">
+                <i class="ri-download-2-line"></i> Export CSV
+              </button>
+            </div>
+            <div class="content">
+              <div id="anaChartOrders"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3><i class="ri-funds-line"></i> Revenue Trend</h3>
+              <button class="btn btn-secondary" id="anaExpRevenue">
+                <i class="ri-download-2-line"></i> Export CSV
+              </button>
+            </div>
+            <div class="content">
+              <div id="anaChartRevenue"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h3><i class="ri-truck-line"></i> Delivery Performance</h3>
+              <button class="btn btn-secondary" id="anaExpDelivery">
+                <i class="ri-download-2-line"></i> Export CSV
+              </button>
+            </div>
+            <div class="content">
+              <div id="anaDeliverySummary" class="muted"></div>
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Status</th>
+                    <th>Count</th>
+                  </tr>
+                </thead>
+                <tbody id="anaDeliveryBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3><i class="ri-heart-pulse-line"></i> Inventory Health (Low Stock)</h3>
+              <button class="btn btn-secondary" id="anaExpInv">
+                <i class="ri-download-2-line"></i> Export CSV
+              </button>
+            </div>
+            <div class="content">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>RDC</th>
+                    <th>Low Items</th>
+                  </tr>
+                </thead>
+                <tbody id="anaInvByRdc"></tbody>
+              </table>
+              <div style="height:10px"></div>
+              <div class="muted">Top 10 low stock items</div>
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>RDC</th>
+                    <th>Product</th>
+                    <th>Qty</th>
+                  </tr>
+                </thead>
+                <tbody id="anaInvTop"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- 7.2.2 User Management View -->
+      <section id="view-users" class="hidden">
+        <div class="card">
+          <div class="card-head">
+            <h3><i class="ri-user-settings-fill"></i> User Management</h3>
+            <span class="muted">Create staff, assign RDC, reset passwords</span>
+          </div>
+
+          <div class="content">
+            <div class="form-grid" id="userCreateForm">
+              <input id="uName" placeholder="Full name" />
+              <input id="uEmail" placeholder="Email" />
+              <input id="uPass" placeholder="Temp password (min 8)" />
+              <select id="uRole"></select>
+              <select id="uRdc"></select>
+              <button class="btn" id="btnCreateUser">
+                <i class="ri-user-add-line"></i> Create User
+              </button>
+            </div>
+
+            <p class="msg" id="usersMsg"></p>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>RDC</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="usersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Billing View -->
+      <section id="view-billing" class="hidden">
+        <section class="grid-kpi">
+          <div class="kpi">
+            <div class="muted">Issued (30d)</div>
+            <div class="kpi-val" id="bilIssued">—</div>
+            <div class="kpi-icon"><i class="ri-file-list-3-fill"></i></div>
+          </div>
+          <div class="kpi">
+            <div class="muted">Paid (30d)</div>
+            <div class="kpi-val" id="bilPaid">—</div>
+            <div class="kpi-icon"><i class="ri-check-double-line"></i></div>
+          </div>
+          <div class="kpi">
+            <div class="muted">Outstanding</div>
+            <div class="kpi-val" id="bilOut">—</div>
+            <div class="kpi-icon"><i class="ri-time-line"></i></div>
+          </div>
+          <div class="kpi">
+            <div class="muted">Revenue (30d)</div>
+            <div class="kpi-val" id="bilRev">—</div>
+            <div class="kpi-icon"><i class="ri-wallet-3-fill"></i></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div style="display:flex;gap:10px;align-items:center;">
+              <button class="btn btn-secondary" id="tabBilInv">
+                <i class="ri-file-list-line"></i> Invoices
+              </button>
+              <button class="btn btn-secondary" id="tabBilPay">
+                <i class="ri-secure-payment-line"></i> Payments
+              </button>
+            </div>
+            <span class="muted" id="bilTabHint">Invoices</span>
+          </div>
+
+          <div class="content">
+            <!-- Invoices -->
+            <div id="viewBilInv">
+              <div class="form-grid" style="grid-template-columns: 1fr 1fr 1fr 1fr;">
+                <select id="invStatus">
+                  <option value="">All</option>
+                  <option value="ISSUED">ISSUED</option>
+                  <option value="PAID">PAID</option>
+                </select>
+                <input id="invFrom" placeholder="From (YYYY-MM-DD)" />
+                <input id="invTo" placeholder="To (YYYY-MM-DD)" />
+                <button class="btn" id="expBilInv">
+                  <i class="ri-download-2-line"></i> Export CSV
+                </button>
+              </div>
+
+              <p class="msg" id="bilInvMsg"></p>
+
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Invoice</th>
+                      <th>Order</th>
+                      <th>Status</th>
+                      <th>Total</th>
+                      <th>Issued</th>
+                      <th>Paid</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bilInvBody"></tbody>
+                </table>
+              </div>
+
+              <div class="card" style="margin-top:12px;">
+                <div class="card-head">
+                  <h3><i class="ri-file-text-line"></i> Invoice Detail</h3>
+                  <span class="muted" id="bilDetailHint">Select an invoice</span>
+                </div>
+                <div class="content">
+                  <pre id="bilDetailJson" style="white-space:pre-wrap; margin:0;"></pre>
+                  <div style="height:8px"></div>
+                  <div class="muted">Payments</div>
+                  <div class="table-wrap">
+                    <table class="table">
+                      <thead>
+                        <tr>
+                          <th>Method</th>
+                          <th>Status</th>
+                          <th>Amount</th>
+                          <th>Ref</th>
+                          <th>Initiated</th>
+                          <th>Completed</th>
+                        </tr>
+                      </thead>
+                      <tbody id="bilDetailPays"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payments -->
+            <div id="viewBilPay" class="hidden">
+              <div class="form-grid" style="grid-template-columns: 1fr 1fr 1fr 1fr;">
+                <select id="payStatus">
+                  <option value="">All</option>
+                  <option value="SUCCESS">SUCCESS</option>
+                  <option value="FAILED">FAILED</option>
+                  <option value="PENDING">PENDING</option>
+                </select>
+                <select id="payMethod">
+                  <option value="">All Methods</option>
+                  <option value="MOCK_CARD">MOCK_CARD</option>
+                  <option value="MOCK_BANK">MOCK_BANK</option>
+                </select>
+                <input id="payFrom" placeholder="From (YYYY-MM-DD)" />
+                <button class="btn" id="expBilPay">
+                  <i class="ri-download-2-line"></i> Export CSV
+                </button>
+              </div>
+
+              <p class="msg" id="bilPayMsg"></p>
+
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Invoice</th>
+                      <th>Method</th>
+                      <th>Status</th>
+                      <th>Amount</th>
+                      <th>Ref</th>
+                      <th>Initiated</th>
+                      <th>Completed</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bilPayBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <p class="msg" id="msg"></p>
+    </main>
+  </div>
+
+  <script src="../shared/auth.js"></script>
+  <script src="../shared/api.js"></script>
+  <script src="./admin.js"></script>
 </body>
 
 </html>

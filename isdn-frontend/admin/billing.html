@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ISDN Billing</title>
+    <link rel="stylesheet" href="./admin.css" />
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="brand">ISDN Admin</div>
+            <nav>
+                <a class="nav" href="./index.html">Dashboard</a>
+                <a class="nav" href="./analytics.html">Analytics</a>
+                <a class="nav" href="./deliveries.html">Deliveries</a>
+                <a class="nav active" href="./billing.html">Billing</a>
+            </nav>
+            <button class="btn logout" id="btnLogout">Logout</button>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <h2>Billing</h2>
+                    <p class="muted">Invoices, payments and revenue monitoring.</p>
+                </div>
+                <button class="btn btn-secondary" id="btnRefresh">Refresh</button>
+            </header>
+
+            <section class="grid-kpi">
+                <div class="kpi">
+                    <div class="muted">Issued (30d)</div>
+                    <div class="kpi-val" id="kIssued">—</div>
+                </div>
+                <div class="kpi">
+                    <div class="muted">Paid (30d)</div>
+                    <div class="kpi-val" id="kPaid">—</div>
+                </div>
+                <div class="kpi">
+                    <div class="muted">Outstanding</div>
+                    <div class="kpi-val" id="kOut">—</div>
+                </div>
+                <div class="kpi">
+                    <div class="muted">Revenue (30d)</div>
+                    <div class="kpi-val" id="kRev">—</div>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-head">
+                    <div style="display:flex;gap:10px;align-items:center;">
+                        <button class="btn btn-secondary" id="tabInv">Invoices</button>
+                        <button class="btn btn-secondary" id="tabPay">Payments</button>
+                    </div>
+                    <span class="muted" id="tabHint">Invoices</span>
+                </div>
+
+                <div class="content">
+                    <!-- Invoices -->
+                    <div id="viewInv">
+                        <div class="form-grid" style="grid-template-columns: 1fr 1fr 1fr 1fr;">
+                            <select id="invStatus">
+                                <option value="">All</option>
+                                <option value="ISSUED">ISSUED</option>
+                                <option value="PAID">PAID</option>
+                            </select>
+                            <input id="invFrom" placeholder="From (YYYY-MM-DD)" />
+                            <input id="invTo" placeholder="To (YYYY-MM-DD)" />
+                            <button class="btn" id="expInv">Export CSV</button>
+                        </div>
+
+                        <p class="msg" id="invMsg"></p>
+
+                        <div class="table-wrap">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Invoice</th>
+                                        <th>Order</th>
+                                        <th>Status</th>
+                                        <th>Total</th>
+                                        <th>Issued</th>
+                                        <th>Paid</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="invBody"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="card" style="margin-top:12px;">
+                            <div class="card-head">
+                                <h3>Invoice Detail</h3>
+                                <span class="muted" id="detailHint">Select an invoice</span>
+                            </div>
+                            <div class="content">
+                                <pre id="invDetail" style="white-space:pre-wrap; margin:0;"></pre>
+                                <div style="height:8px"></div>
+                                <div class="muted">Payments</div>
+                                <div class="table-wrap">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Method</th>
+                                                <th>Status</th>
+                                                <th>Amount</th>
+                                                <th>Ref</th>
+                                                <th>Initiated</th>
+                                                <th>Completed</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="detailPays"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payments -->
+                    <div id="viewPay" class="hidden">
+                        <div class="form-grid" style="grid-template-columns: 1fr 1fr 1fr 1fr;">
+                            <select id="payStatus">
+                                <option value="">All</option>
+                                <option value="SUCCESS">SUCCESS</option>
+                                <option value="FAILED">FAILED</option>
+                                <option value="PENDING">PENDING</option>
+                            </select>
+                            <select id="payMethod">
+                                <option value="">All Methods</option>
+                                <option value="MOCK_CARD">MOCK_CARD</option>
+                                <option value="MOCK_BANK">MOCK_BANK</option>
+                            </select>
+                            <input id="payFrom" placeholder="From (YYYY-MM-DD)" />
+                            <button class="btn" id="expPay">Export CSV</button>
+                        </div>
+
+                        <p class="msg" id="payMsg"></p>
+
+                        <div class="table-wrap">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Invoice</th>
+                                        <th>Method</th>
+                                        <th>Status</th>
+                                        <th>Amount</th>
+                                        <th>Ref</th>
+                                        <th>Initiated</th>
+                                        <th>Completed</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="payBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <p class="msg" id="msg"></p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../shared/api.js"></script>
+    <script src="./billing.js"></script>
+</body>
+
+</html>

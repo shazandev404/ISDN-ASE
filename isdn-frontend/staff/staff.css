@@ -1,13 +1,241 @@
-/* Staff theme: slightly more “enterprise” */
-.staff-sidebar {
-    background: radial-gradient(1100px 520px at 25% 0%, rgba(16, 185, 129, 0.25), transparent 60%),
-        #0b1220;
+/* --- Staff Portal: Pro UI Upgrade --- */
+
+.staff-app {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #f6f8ff 0%, #f3f4ff 45%, #f7fbff 100%);
 }
 
+/* Sidebar */
+/* Sidebar */
+.staff-sidebar {
+    background: radial-gradient(1100px 520px at 20% 0%, rgba(16, 185, 129, 0.22), transparent 60%),
+        radial-gradient(800px 420px at 70% 30%, rgba(59, 130, 246, 0.20), transparent 60%),
+        #0b1220;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    flex-direction: column;
+    /* ensure it stays full height */
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.brand {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 18px 16px;
+}
+
+.brand-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    background: linear-gradient(135deg, #10b981, #3b82f6);
+    color: #07111f;
+    box-shadow: 0 12px 30px rgba(16, 185, 129, 0.25);
+}
+
+.brand-title {
+    color: #fff;
+    font-weight: 800;
+}
+
+.brand-sub {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+}
+
+.nav {
+    padding: 8px;
+    display: grid;
+    gap: 8px;
+}
+
+.nav-item {
+    text-align: left;
+    border: 0;
+    cursor: pointer;
+    padding: 12px 12px;
+    border-radius: 14px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.78);
+    font-weight: 600;
+    transition: all .15s ease;
+}
+
+.nav-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateY(-1px);
+}
+
+.nav-item.active {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(59, 130, 246, 0.14));
+    outline: 1px solid rgba(255, 255, 255, 0.10);
+    color: #fff;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 12px 14px 18px;
+    display: grid;
+    gap: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.whoami-name {
+    color: #fff;
+    font-weight: 800;
+}
+
+.whoami-meta {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 12px;
+}
+
+/* Main */
+.staff-main {
+    padding: 18px;
+}
+
+.staff-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px 16px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+    border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.staff-topbar h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 900;
+    color: #0f172a;
+}
+
+.topbar-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.pill {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.06);
+}
+
+.pill b {
+    min-width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: #0f172a;
+    color: #fff;
+    font-size: 12px;
+}
+
+/* Cards */
+.card {
+    border-radius: 18px;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+.card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 14px 0;
+}
+
+.card-head h3 {
+    margin: 0;
+    font-weight: 900;
+    color: #0f172a;
+}
+
+.content {
+    margin-top: 14px;
+    display: grid;
+    gap: 14px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+@media (max-width: 1000px) {
+    .grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .staff-topbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* KPI cards */
+.kpi {
+    padding: 16px;
+}
+
+.kpi-title {
+    color: #475569;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.kpi-value {
+    margin-top: 10px;
+    font-size: 28px;
+    font-weight: 950;
+    color: #0f172a;
+}
+
+.kpi-foot {
+    margin-top: 6px;
+}
+
+/* Table */
 .table-wrap {
     overflow: auto;
     margin-top: 12px;
-    border-radius: 14px;
+    border-radius: 16px;
+    border: 1px solid rgba(15, 23, 42, 0.06);
 }
 
 .table {
@@ -18,7 +246,7 @@
 
 .table th,
 .table td {
-    padding: 12px;
+    padding: 12px 12px;
     border-bottom: 1px solid #eef0f7;
     text-align: left;
     font-size: 14px;
@@ -26,17 +254,23 @@
 
 .table th {
     font-size: 12px;
-    letter-spacing: .5px;
+    letter-spacing: .6px;
     color: #475569;
     background: #fbfcff;
 }
 
+.table tr:hover td {
+    background: #f8fafc;
+}
+
+/* Status pills (keep) */
 .status-pill {
     display: inline-block;
     padding: 4px 10px;
     border-radius: 999px;
     font-size: 12px;
     border: 1px solid #e2e8f0;
+    font-weight: 700;
 }
 
 .status-submitted {
@@ -63,6 +297,7 @@
     color: #92400e;
 }
 
+/* Buttons inside table */
 .action-btns {
     display: flex;
     gap: 8px;
@@ -73,4 +308,492 @@
     padding: 8px 10px;
     border-radius: 12px;
     font-size: 13px;
+}
+
+/* Small UI touches */
+input,
+select {
+    border-radius: 14px;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    padding: 10px 12px;
+    outline: none;
+    background: #fff;
+}
+
+input:focus,
+select:focus {
+    border-color: rgba(59, 130, 246, 0.6);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+}
+
+/* --- Added for Pro Nav --- */
+.nav-pro .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+}
+
+.nav-pro .nav-ico {
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+
+
+.nav-pro .nav-item.active::before {
+    content: "";
+    position: absolute;
+    left: -8px;
+    top: 10px;
+    bottom: 10px;
+    width: 4px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #10b981, #3b82f6);
+}
+
+/* Staff Portal Specific Styles */
+.btn-icon {
+    padding: 2px 6px;
+    font-size: 14px;
+    min-width: auto;
+    background: transparent;
+    color: #64748b;
+    border: 1px solid #cbd5e1;
+}
+
+.btn-icon:hover {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+.copy-btn {
+    margin-left: auto;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+/* Inventory Panel Styles */
+.kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.kpi {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 12px;
+}
+
+.kpi-val {
+    font-size: 22px;
+    font-weight: 900;
+    margin-top: 4px;
+}
+
+.row-low td {
+    background: #fffbeb;
+}
+
+.badge-low {
+    background: #f59e0b;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 12px;
+}
+
+.badge-ok {
+    background: #16a34a;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 12px;
+}
+
+.kpi-val.pulse {
+    animation: pulse 0.35s ease-in-out;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.07);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.badge-med {
+    background: #2563eb;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 12px;
+}
+
+/* --- Overview Redesign --- */
+.kpi-card {
+    display: flex;
+    padding: 24px;
+    gap: 20px;
+    align-items: center;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+}
+
+.kpi-icon-wrap {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.icon-blue {
+    background: #eff6ff;
+    color: #3b82f6;
+}
+
+.icon-green {
+    background: #ecfdf5;
+    color: #10b981;
+}
+
+.icon-orange {
+    background: #fff7ed;
+    color: #f97316;
+}
+
+.kpi-content {
+    flex: 1;
+}
+
+.kpi-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.kpi-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.kpi-value {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1;
+    margin: 0;
+}
+
+.badge-trend {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.trend-up {
+    color: #16a34a;
+    background: #dcfce7;
+}
+
+.trend-down {
+    color: #dc2626;
+    background: #fee2e2;
+}
+
+.trend-neutral {
+    color: #64748b;
+    background: #f1f5f9;
+}
+
+.kpi-sub {
+    font-size: 13px;
+    color: #94a3b8;
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+.progress-bar {
+    height: 4px;
+    background: #f1f5f9;
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 99px;
+}
+
+.fill-blue {
+    background: #3b82f6;
+}
+
+.fill-green {
+    background: #10b981;
+}
+
+.fill-orange {
+    background: #f97316;
+}
+
+/* Dashboard Panel */
+.dashboard-panel {
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+}
+
+.panel-head {
+    padding: 20px 24px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.head-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.head-icon {
+    font-size: 18px;
+    color: #6366f1;
+}
+
+.icon-alert {
+    width: 24px;
+    height: 24px;
+    background: #fee2e2;
+    color: #ef4444;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: 14px;
+}
+
+.panel-head h3 {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+}
+
+.btn-text {
+    background: none;
+    border: none;
+    color: #64748b;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+}
+
+.btn-text:hover {
+    color: #3b82f6;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.table-simple {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-simple th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 16px 24px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.table-simple td {
+    padding: 16px 24px;
+    font-size: 14px;
+    color: #334155;
+    border-bottom: 1px solid #f8fafc;
+    font-weight: 500;
+}
+
+.table-simple tr:last-child td {
+    border-bottom: none;
+}
+
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.status-badge.sub {
+    background: #eff6ff;
+    color: #3b82f6;
+}
+
+.status-badge.rev {
+    background: #fff7ed;
+    color: #f97316;
+}
+
+.status-badge.rdy {
+    background: #ecfdf5;
+    color: #10b981;
+}
+
+.action-restock {
+    color: #4f46e5;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.action-restock:hover {
+    text-decoration: underline;
+}
+
+.sku-meta {
+    display: block;
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+
+.stock-val {
+    font-weight: 800;
+    color: #ef4444;
+}
+
+.min-val {
+    font-size: 11px;
+    color: #cbd5e1;
+    margin-left: 6px;
+}
+
+.empty-state {
+    padding: 24px;
+    text-align: center;
+    color: #94a3b8;
+    font-style: italic;
+    font-size: 13px;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    position: relative;
+    background: #fff;
+    padding: 24px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 420px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    z-index: 101;
+    animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalPop {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.modal-content h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.block-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
 }

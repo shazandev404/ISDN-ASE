@@ -1,0 +1,101 @@
+
+/* --- Inventory Logic --- */
+
+const invSearch = document.getElementById("invSearch");
+const invThreshold = document.getElementById("invThreshold");
+const btnInvRefresh = document.getElementById("btnInvRefresh");
+const invMsg = document.getElementById("invMsg");
+const invEmpty = document.getElementById("invEmpty");
+const invTableBody = document.getElementById("invTableBody");
+const kpiPending = document.getElementById("kpiPendingInv"); // Changed ID to match HTML
+const kpiLow = document.getElementById("kpiLowInv"); // Changed ID to match HTML
+
+let invCache = [];
+
+function renderInventory() {
+    if (!invTableBody) return;
+    const q = invSearch.value.trim().toLowerCase();
+    const threshold = Number(invThreshold.value);
+
+    invTableBody.innerHTML = "";
+    if (invEmpty) invEmpty.textContent = "";
+
+    const filtered = invCache.filter(r =>
+        String(r.product_name).toLowerCase().includes(q) ||
+        String(r.category).toLowerCase().includes(q)
+    );
+
+    if (filtered.length === 0) {
+        if (invEmpty) invEmpty.textContent = "No inventory items found.";
+        return;
+    }
+
+    filtered.forEach(r => {
+        const qty = Number(r.qty);
+        const low = qty <= threshold;
+
+        const tr = document.createElement("tr");
+        if (low) tr.classList.add("row-low");
+
+        tr.innerHTML = `
+      <td>${r.category}</td>
+      <td>${r.product_name}</td>
+      <td><b>${qty}</b></td>
+      <td>${low ? `<span class="badge-low">LOW</span>` : `<span class="badge-ok">OK</span>`}</td>
+    `;
+        invTableBody.appendChild(tr);
+    });
+
+    // KPI: low stock count (based on current threshold, full list)
+    if (kpiLow) {
+        const lowCount = invCache.filter(r => Number(r.qty) <= threshold).length;
+        kpiLow.textContent = String(lowCount);
+    }
+}
+
+async function loadInventory() {
+    try {
+        if (invMsg) invMsg.textContent = "Loading inventory...";
+        const res = await apiFetch("/inventory");
+        invCache = res.data || [];
+        if (invMsg) invMsg.textContent = "";
+        renderInventory();
+    } catch (e) {
+        if (invMsg) invMsg.textContent = e.message || "Failed to load inventory";
+    }
+}
+
+async function loadKpis() {
+    try {
+        const low = Number(invThreshold.value);
+        const res = await apiFetch(`/staff/kpis?low=${low}`);
+        if (kpiPending) kpiPending.textContent = String(res.data?.pendingOrders ?? "—");
+        // We might want to use the server-side KPI for low stock as well, or rely on client-side calculation from cache
+        // prompt says use this response for KPIs:
+        // kpiLowInv is already updated by renderInventory for the *view*, but let's see if we should override it or use the server value
+        // Use server value for consistency with dashboard logic if needed, but renderInventory updates it dynamically based on local threshold change immediately.
+        // Actually the prompt code sets kpiLow based on server response in loadKpis AND based on local cache in renderInventory.
+        // Let's stick to the prompt's loadKpis implementation.
+        if (kpiLow) kpiLow.textContent = String(res.data?.lowStockItems ?? "—");
+    } catch {
+        // keep as-is
+    }
+}
+
+if (btnInvRefresh) {
+    btnInvRefresh.addEventListener("click", async () => {
+        await loadInventory();
+        await loadKpis();
+    });
+}
+
+if (invSearch) {
+    invSearch.addEventListener("input", renderInventory);
+}
+
+if (invThreshold) {
+    invThreshold.addEventListener("change", async () => {
+        renderInventory();
+        await loadKpis();
+    });
+}

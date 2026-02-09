@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ISDN Deliveries & Products</title>
+    <link rel="stylesheet" href="./admin.css" />
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="brand">ISDN Admin</div>
+            <nav>
+                <a class="nav" href="./index.html">Dashboard</a>
+                <a class="nav" href="./analytics.html">Analytics</a>
+                <a class="nav active" href="./deliveries.html">Deliveries</a>
+                <a class="nav" href="./index.html">Back</a>
+            </nav>
+            <button class="btn logout" id="btnLogout">Logout</button>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <h2>Deliveries</h2>
+                    <p class="muted">Monitor deliveries & manage products for customer ordering.</p>
+                </div>
+                <button class="btn btn-secondary" id="btnRefresh">Refresh</button>
+            </header>
+
+            <section class="card">
+                <div class="card-head">
+                    <div style="display:flex;gap:10px;align-items:center;">
+                        <button class="btn btn-secondary" id="tabDeliveries">Delivery Monitor</button>
+                        <button class="btn btn-secondary" id="tabProducts">Products</button>
+                    </div>
+                    <span class="muted" id="tabHint">Delivery Monitor</span>
+                </div>
+
+                <div class="content">
+                    <!-- Deliveries view -->
+                    <div id="viewDeliveries">
+                        <div class="form-grid" style="grid-template-columns: 1fr 1fr 1fr 1fr;">
+                            <select id="dStatus">
+                                <option value="">All Status</option>
+                                <option value="CREATED">CREATED</option>
+                                <option value="SCHEDULED">SCHEDULED</option>
+                                <option value="OUT_FOR_DELIVERY">OUT_FOR_DELIVERY</option>
+                                <option value="DELIVERED">DELIVERED</option>
+                                <option value="DELAYED">DELAYED</option>
+                                <option value="FAILED">FAILED</option>
+                            </select>
+
+                            <select id="dRdc">
+                                <option value="">All RDCs</option>
+                            </select>
+
+                            <input id="dSearch" placeholder="Search order id..." />
+                            <button class="btn" id="btnExportDel">Export CSV</button>
+                        </div>
+
+                        <p class="msg" id="delMsg"></p>
+
+                        <div class="table-wrap">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Order</th>
+                                        <th>Status</th>
+                                        <th>RDC</th>
+                                        <th>Scheduled</th>
+                                        <th>Updated</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="delBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Products view -->
+                    <div id="viewProducts" class="hidden">
+                        <div class="form-grid" style="grid-template-columns: 1.3fr 1.3fr 1fr 1fr 1fr;">
+                            <input id="pSku" placeholder="SKU (optional)" />
+                            <input id="pName" placeholder="Product name" />
+                            <select id="pCategory"></select>
+                            <input id="pPrice" placeholder="Unit price (e.g. 650.00)" />
+                            <select id="pStatus">
+                                <option value="ACTIVE" selected>ACTIVE</option>
+                                <option value="INACTIVE">INACTIVE</option>
+                            </select>
+                        </div>
+
+                        <div style="display:flex; gap:10px; margin:10px 0;">
+                            <button class="btn" id="btnCreateProduct">Add Product</button>
+                            <button class="btn btn-secondary" id="btnLoadAll">Show All (incl inactive)</button>
+                            <button class="btn btn-secondary" id="btnLoadActive">Show Active</button>
+                        </div>
+
+                        <p class="msg" id="prodMsg"></p>
+
+                        <div class="table-wrap">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>SKU</th>
+                                        <th>Name</th>
+                                        <th>Category</th>
+                                        <th>Price</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="prodBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <p class="msg" id="msg"></p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../shared/api.js"></script>
+    <script src="./deliveries.js"></script>
+</body>
+
+</html>
